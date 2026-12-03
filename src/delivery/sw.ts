@@ -164,10 +164,17 @@ function restore(): Promise<void> {
     try {
       const cache = await caches.open(SCENES_CACHE);
       for (const req of await cache.keys()) {
-        const res = await cache.match(req);
-        if (!res) continue;
-        const { url, manifest, params } = await res.json() as { url: string; manifest: unknown; params: RendererLodParams | null };
-        if (!scenes.has(url)) addScene(url, manifest, params);
+        // One scene at a time: a persisted scene that no longer validates (for
+        // example one saved before the containment rule in manifest.ts) is
+        // dropped from the cache instead of aborting every scene after it.
+        try {
+          const res = await cache.match(req);
+          if (!res) continue;
+          const { url, manifest, params } = await res.json() as { url: string; manifest: unknown; params: RendererLodParams | null };
+          if (!scenes.has(url)) addScene(url, manifest, params);
+        } catch {
+          await cache.delete(req);
+        }
       }
     } catch { /* nothing persisted, or unreadable: scenes attach afresh */ }
     restoredDone = true;
@@ -297,6 +304,10 @@ async function fetchBody(scene: Scene, r: DeliveryResource | undefined, input: R
 sw.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
+  // Scene data only. Pages, scripts and workers are never answered from a
+  // scene, whatever a manifest lists (defence in depth behind manifest.ts).
+  if (req.mode === 'navigate' || req.destination === 'document' || req.destination === 'script'
+    || req.destination === 'worker' || req.destination === 'sharedworker') return;
   const hit = lookup(req.url);
   if (hit) {
     event.respondWith(serve(hit.scene, hit.res, req, event));

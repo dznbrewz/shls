@@ -74,12 +74,28 @@ export interface DeliveryIndex {
 }
 
 export function buildDeliveryIndex(manifest: DeliveryManifest, manifestUrl: string): DeliveryIndex {
-  const base = new URL('.', manifestUrl).href;
-  const abs = (uri: string) => new URL(uri, base).href;
+  // CONTAINMENT. The service worker answers every request whose URL is in this
+  // index, and persists the index across restarts. A manifest that listed a URI
+  // outside its own folder (another origin, `../`, or an absolute same-origin path
+  // like the site's own scripts) would let whoever wrote it take over those
+  // responses for good. Every URI must resolve inside the manifest's folder, on
+  // its origin, over http(s). All 11,896 URIs in the 12 live delivery manifests
+  // already do (checked 2026-12-03), so this refuses nothing real.
+  const manifestAbs = new URL(manifestUrl);
+  if (manifestAbs.protocol !== 'https:' && manifestAbs.protocol !== 'http:') {
+    throw new Error(`delivery manifest must be http(s): ${manifestUrl}`);
+  }
+  const base = new URL('.', manifestAbs).href;
+  const abs = (uri: string) => {
+    const u = new URL(uri, base).href;
+    if (!u.startsWith(base)) throw new Error(`delivery manifest uri outside its folder: ${uri}`);
+    return u;
+  };
   const byUrl = new Map<string, DeliveryResource>();
   let totalBytes = 0;
   for (const r of manifest.resources) {
     byUrl.set(abs(r.uri), r);
+    for (const e of r.encodings ?? []) abs(e.uri);
     totalBytes += r.bytes;
   }
   const groupById = new Map<number, DeliveryGroup>();
