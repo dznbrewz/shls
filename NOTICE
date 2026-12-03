@@ -1,0 +1,56 @@
+SHLS
+Copyright 2026 the SHLS authors
+
+This product includes software developed as part of a web-native Gaussian splat
+streaming project, extracted and published under the Apache License, Version 2.0.
+
+The specification document (SPEC.md) is licensed separately under Creative Commons
+Attribution 4.0 International (CC BY 4.0). See LICENSE-SPEC.
+
+---
+
+PlayCanvas
+
+SHLS grew out of the PlayCanvas engine's streamed Gaussian splat path, and parts
+of it follow that engine closely:
+
+- src/render/shaders.ts: the covariance, projection and fragment maths follow
+  PlayCanvas 2.21.4's GPU-sort path (computeSplatCov, the compute projector, the
+  hybrid vertex shader and the splat fragment shader), and the radix sort uses the
+  same subgroup-free local-rank technique as its 4-bit radix sort, so the two
+  renderers' pictures can be compared.
+- src/sog/decode.ts and src/sog/encode.ts: a transcription of the SOG format's
+  rules as published by PlayCanvas, checked against the engine's own reader.
+- src/adapters/playcanvas.ts: draws SHLS data through PlayCanvas's public API and
+  requires the playcanvas package at run time.
+
+The PlayCanvas engine is distributed under the following licence:
+
+Copyright (c) 2011-2026 PlayCanvas Ltd.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+---
+
+HTTP Live Streaming
+
+The SHLS manifest format borrows its packaging semantics from HTTP Live Streaming
+(RFC 8216), specifically byte-range addressing into a single resource per variant.
+No HLS code is included or derived; the debt is one of design, and is acknowledged
+here because it is the clearest way to explain what the format does.

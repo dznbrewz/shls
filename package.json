@@ -1,0 +1,66 @@
+{
+  "name": "shls",
+  "version": "0.3.0",
+  "description": "Streaming large 3D Gaussian splat scenes into a browser tab over plain HTTP: level selection, a WebGPU renderer with a fixed page pool and radix sort, and a baked occlusion table",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "dznbrewz",
+  "keywords": [
+    "gaussian-splatting",
+    "3dgs",
+    "streaming",
+    "level-of-detail",
+    "occlusion-culling",
+    "webgpu",
+    "sog"
+  ],
+  "exports": {
+    "./src/types": "./src/types.ts",
+    "./src/manifest": "./src/manifest.ts",
+    "./src/load": "./src/load.ts",
+    "./src/scheduler": "./src/scheduler.ts",
+    "./src/scheduler-math": "./src/scheduler-math.ts",
+    "./src/abr-controller": "./src/abr-controller.ts",
+    "./src/render-robustness": "./src/render-robustness.ts",
+    "./src/imposter-sidecar": "./src/imposter-sidecar.ts",
+    "./src/errors": "./src/errors.ts",
+    "./src/adapters/legacy": "./src/adapters/legacy.ts",
+    "./src/runtime/*": "./src/runtime/*.ts",
+    "./src/render/*": "./src/render/*.ts",
+    "./src/sog/*": "./src/sog/*.ts",
+    "./src/delivery/*": "./src/delivery/*.ts"
+  },
+  "bin": {
+    "shls-pack": "./scripts/pack.mjs",
+    "shls-convert-legacy": "./scripts/convert-legacy.mjs",
+    "shls-bake-visibility": "./scripts/bake-node-visibility.mjs"
+  },
+  "files": [
+    "src",
+    "scripts",
+    "SPEC.md",
+    "LICENSE",
+    "LICENSE-SPEC",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "playwright test test/",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "playcanvas": "^2.21.4"
+  },
+  "peerDependenciesMeta": {
+    "playcanvas": { "optional": true }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "@webgpu/types": "0.1.72",
+    "playcanvas": "^2.21.4",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
