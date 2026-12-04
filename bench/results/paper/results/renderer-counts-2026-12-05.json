@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-05",
+ "rows": [
+  {
+   "load": "file",
+   "power": "high-performance",
+   "adapter": "nvidia-geforce-gtx-1050",
+   "engineVersion": "2.23.3",
+   "splats": 254102,
+   "shls": {
+    "projected": 33027,
+    "sorted": 28714,
+    "keyBits": 20
+   },
+   "playcanvas": {
+    "activeSplats": 254102,
+    "keyBits": 16,
+    "radixBits": 4,
+    "projected": 254102,
+    "sorted": 30368
+   }
+  },
+  {
+   "load": "file",
+   "power": "low-power",
+   "adapter": "intel-r-uhd-graphics-620",
+   "engineVersion": "2.23.3",
+   "splats": 254102,
+   "shls": {
+    "projected": 33027,
+    "sorted": 28714,
+    "keyBits": 20
+   },
+   "playcanvas": {
+    "activeSplats": 254102,
+    "keyBits": 16,
+    "radixBits": 4,
+    "projected": 254102,
+    "sorted": 30368
+   }
+  },
+  {
+   "load": "level2",
+   "power": "high-performance",
+   "adapter": "nvidia-geforce-gtx-1050",
+   "engineVersion": "2.23.3",
+   "splats": 8255394,
+   "shls": {
+    "projected": 933627,
+    "sorted": 258878,
+    "keyBits": 20
+   },
+   "playcanvas": {
+    "activeSplats": 8255394,
+    "keyBits": 20,
+    "radixBits": 4,
+    "projected": 2146772,
+    "sorted": 461970
+   }
+  },
+  {
+   "load": "level2",
+   "power": "low-power",
+   "adapter": "intel-r-uhd-graphics-620",
+   "engineVersion": "2.23.3",
+   "splats": 8255394,
+   "shls": {
+    "projected": 933627,
+    "sorted": 258878,
+    "keyBits": 20
+   },
+   "playcanvas": {
+    "activeSplats": 8255394,
+    "keyBits": 20,
+    "radixBits": 4,
+    "projected": 2146772,
+    "sorted": 461970
+   }
+  }
+ ]
+}

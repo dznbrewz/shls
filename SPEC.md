@@ -342,8 +342,8 @@ Vendor extensions live under reverse-DNS keys. Decoders MUST ignore unknown exte
 
 ```json
 "extensions": {
-  "bash.foveation": { "high_density_radius_m": 8.0 },
-  "bash.spawn_hint": { "position": [-2, -1, -1.4], "yaw_deg": 90 }
+  "com.example.foveation": { "high_density_radius_m": 8.0 },
+  "com.example.spawn_hint": { "position": [-2, -1, -1.4], "yaw_deg": 90 }
 }
 ```
 

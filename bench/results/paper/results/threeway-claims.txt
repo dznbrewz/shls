@@ -1,0 +1,13 @@
+la-sarraz static: pool 9.75 (end 0, cover 0.5333333333333333, 373.3 MB) none 9.75 (end 0) best engine 45.37 ratio pool 4.653 none 4.653
+la-sarraz turn: pool 12.03 (end 0.052, cover 0.5333333333333333, 311 MB) none 12.03 (end 0.052) best engine 43.15 ratio pool 3.587 none 3.587
+la-sarraz drive: pool 9.75 (end 0, cover 0.5333333333333333, 394.6 MB) none 9.75 (end 0) best engine 41.61 ratio pool 4.268 none 4.268
+aix static: pool 8.87 (end 0, cover 0.5, 144.4 MB) none 8.87 (end 0) best engine 37.5 ratio pool 4.228 none 4.228
+aix turn: pool 9.07 (end 0.012, cover 0.5, 144.4 MB) none 8.94 (end 0.001) best engine 39.89 ratio pool 4.398 none 4.462
+aix drive: pool 8.87 (end 0, cover 0.5, 144.4 MB) none 8.87 (end 0) best engine 37.73 ratio pool 4.254 none 4.254
+la-filature static: pool 17.2 (end 0.099, cover 0.5333333333333333, 148.5 MB) none 15.71 (end 0.004) best engine 50.82 ratio pool 2.955 none 3.235
+la-filature turn: pool 15.51 (end 0.015, cover 0.5333333333333333, 148.8 MB) none 15.33 (end 0) best engine 45.47 ratio pool 2.932 none 2.966
+la-filature drive: pool 21.3 (end 0.17, cover 0.5333333333333333, 148.3 MB) none 15.75 (end 0) best engine 48.25 ratio pool 2.265 none 3.063
+muggia static: pool 19.56 (end 0.108, cover 0.55, 154.6 MB) none 18.42 (end 0.032) best engine 54.85 ratio pool 2.804 none 2.978
+muggia turn: pool 29.26 (end 0.558, cover 0.55, 200.7 MB) none 27.04 (end 0.151) best engine 56.34 ratio pool 1.925 none 2.084
+muggia drive: pool 17.51 (end 0, cover 0.55, 211.3 MB) none 17.51 (end 0) best engine 46.48 ratio pool 2.654 none 2.654
+best engine / SHLS pool: 1.93 to 4.65; best engine / SHLS no pool: 2.08 to 4.65

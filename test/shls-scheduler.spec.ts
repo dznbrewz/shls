@@ -514,8 +514,8 @@ test.describe('createShlsScheduler — real-fixture integration', () => {
   test('first tick on room manifest produces requests for visible chunks', () => {
     const m = validateShlsManifest(JSON.parse(readFileSync(ROOM_SHLS_PATH, 'utf8')));
     const s = createShlsScheduler(m);
-    // Place camera near the room spawn point (per project_bash_collision_done
-    // memory: spawnPos=[-2,-1,-1.4]). Look along +z so we see most of the scene.
+    // Place camera near the room's calibrated spawn point (spawnPos=[-2,-1,-1.4]).
+    // Look along +z so we see most of the scene.
     const out = s.tick({
       camera: {
         position: [-2, -1, -1.4],

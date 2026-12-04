@@ -1,6 +1,6 @@
 {
   "name": "shls",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Streaming large 3D Gaussian splat scenes into a browser tab over plain HTTP: level selection, a WebGPU renderer with a fixed page pool and radix sort, and a baked occlusion table",
   "type": "module",
   "license": "Apache-2.0",

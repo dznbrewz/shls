@@ -30,19 +30,21 @@ All commands run from the repository root, in this order where one feeds the nex
 | Paper | What | Command |
 |---|---|---|
 | Table 2 (settings) | read from `engine-loop/engine-mount.ts` and `src/runtime/runtime.ts` | none |
-| Table 3 (all but the "pool" column), Table 4, Figure 4 | the comparison: SHLS and four engine configurations, 4 towns x 3 paths | `node bench/image-quality/run-repeats.mjs 1` for one run of each, then `python bench/image-quality/spread.py` |
+| Table 3 (all but the "pool" column), Table 4, Figure 4 | the comparison: SHLS and four engine configurations, 4 towns x 3 paths | `node bench/image-quality/run-repeats.mjs 1` for one run of each, then `python bench/image-quality/spread.py`; the tables themselves: `node bench/steps/make-threeway.mjs` (after the step table below, whose last SHLS row is the "pool" column) |
 | Run-to-run spread | three more engine runs, two more SHLS runs | `node bench/image-quality/run-repeats.mjs 4` then `python bench/image-quality/spread.py` |
-| Table 5, Table 3 "pool" column | the step table; its row (e) is SHLS inside its GPU pool (`SIM_POOL=1.5`) | `node bench/steps/run-steps.mjs` then `node bench/steps/make-steps.mjs` |
+| Table 5, Table 3 "pool" column | the step table; every SHLS row inside SHLS's GPU pool (`SIM_POOL=1.5`), its last row is the "pool" column; the unpooled rows run too, for the claims | `node bench/steps/run-steps.mjs` then `node bench/steps/make-steps.mjs` |
+| "The order of the steps" | the order-free (Shapley) split: 4 engine and 48 SHLS configurations x 12 rows, at three pool sizes | `node bench/steps/run-shapley.mjs run` then `node bench/steps/run-shapley.mjs table` |
 | Error-mode paragraph | 2.22.6 error vs distance mode on a 1000 Mbit/s link | `node bench/steps/run-gpu-queue.mjs fast` |
 | Walk paragraph | routes, then the engine and SHLS on them | `node bench/capture/make-street-paths.mjs`, `node bench/steps/run-gpu-queue.mjs street`, and for SHLS `SIM_SCENE=<town> SIM_PATH=street SIM_NET=cold:100:20 node bench/probe/run.mjs bench/runtime-sim/sim.entry.ts`, again with `SIM_POOL=1.5` |
 | Table 6, Figures 1 and 5 | image quality: frames from both systems and their references, then the metrics | `node bench/image-quality/run-all.mjs`, then `python bench/image-quality/metrics.py`, `python bench/image-quality/make_table.py`, `python bench/image-quality/plot_iq.py` |
 | Table 7, sort precision | renderer timing against an engine release, 5 runs | `TIMING_PCV=2.23.3 node bench/renderer/run-timing.mjs 5` (and without `TIMING_PCV` for 2.21.4), then `python bench/image-quality/make_timing.py <date of the runs>` |
+| What each renderer projects and sorts | the engine's counts read from its own buffers on the timing frames | `node bench/renderer/run-counts.mjs` |
 | Frame times while streaming | SHLS's renderer, occlusion skip off and on | `node bench/renderer/run-stream-timing.mjs high-performance` |
 | Figure 6 | dense coarse level: pinned bytes before and after | `node scripts/bake-shls-shell.mjs <bundle-dir> --dry-run` on each bundle |
 | Figure 7 | occlusion coverage per town | `node scripts/bake-node-visibility.mjs <bundle-dir>` prints the median margin |
 | Figures 3 and 8, "Detail spent behind a wall" | Muggia from above: levels, visibility, cells | `node bench/probe/run.mjs bench/image-quality/dump-points.entry.ts` then `python bench/image-quality/plot_points.py` |
 | Occlusion safety | the grid of poses, every node vs the table's nodes | `OG_SCENE=<town> node bench/probe/run.mjs bench/image-quality/occ-grid.entry.ts` per town, then `python bench/image-quality/occ_summary.py` |
-| Table 8 | ablations | `node bench/image-quality/run-ablations.mjs` then `python bench/image-quality/make_ablation.py` |
+| Table 8 | ablations, inside the pool (the table) and without it | `ABL_POOL=1.5 node bench/image-quality/run-ablations.mjs`, `node bench/image-quality/run-ablations.mjs`, then `python bench/image-quality/make_ablation.py` |
 | In Chrome, the GPU pool | SHLS's viewer in headed Chrome on WebGPU, on the discrete GPU and on the default one | `CHROME_GPU=high node bench/www/run-chrome.mjs muggia static 5 100 20`, the same for `turn`, and `node bench/www/run-chrome.mjs muggia static 5 100 20` |
 
 Each runner skips a run whose result file already exists, so a batch can be resumed; delete a result to run it again.
@@ -57,7 +59,7 @@ Each runner skips a run whose result file already exists, so a batch can be resu
 | SHLS's full-detail reference frames | `ST_SCENE=muggia ST_PATH=static ST_CAPTURE=0.5,1,2,5,10 ST_CAPTURE_DIR=iq/ref IQ_W=960 node bench/probe/run.mjs bench/image-quality/shls-ref.entry.ts` |
 | The minimal viewer, by hand | build with `node bench/www/run-chrome.mjs muggia static 0` (bundles `www/dist/viewer.js` and exits), serve the repository, open `bench/www/viewer.html?scene=muggia` |
 
-Options are read from the environment at the top of each entry and documented there. The ones the paper uses: `SIM_ALLOC=scale` (the engine's distance rule inside SHLS's runtime), `SIM_ORDER=engine` (the engine's fetch order), `SIM_GRAN=split` (the engine's request granularity), `SIM_INDEX` (another `lod-meta.json`, e.g. the original layout), `SIM_POOL` (a hard GPU pool of that many times the budget, whole files charged, as the renderer allocates it; unset means no limit), `SIM_INFLIGHT`, `SIM_OFF`, `SIM_BUDGET`, `SIM_OCC`; `SHLS_UNDERFILL`, `SHLS_CONC`, `SHLS_LODMODE=error`, `SHLS_INDEX`; `ST_OCC`, `ST_OCCSEL`; `OG_CELLS`, `OG_HEIGHTS`, `OG_YAWS`.
+Options are read from the environment at the top of each entry and documented there. The ones the paper uses: `SIM_ALLOC=scale` (the engine's distance rule inside SHLS's runtime), `SIM_ORDER=engine` (the engine's fetch order), `SIM_GRAN=split` (the engine's request granularity), `SIM_INDEX` (another `lod-meta.json`, e.g. the original layout), `SIM_POOL` (a hard GPU pool of that many times the budget, whole files charged, as the renderer allocates it; unset means no limit), `SIM_INFLIGHT`, `SIM_OFF`, `SIM_BUDGET`, `SIM_OCC`; `ABL_POOL`; `RC_COUNTS`; `SHLS_UNDERFILL`, `SHLS_CONC`, `SHLS_LODMODE=error`, `SHLS_INDEX`; `ST_OCC`, `ST_OCCSEL`; `OG_CELLS`, `OG_HEIGHTS`, `OG_YAWS`.
 
 ## The engine side
 

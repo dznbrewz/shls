@@ -48,19 +48,19 @@ const ORIG = {
   muggia: null, // never rebaked: the bundle on disk is the original layout
 };
 
-const eng = (tag, extra) => ({
+export const eng = (tag, extra) => ({
   tag, dir: 'engine-loop', entry: 'bench/engine-loop/loop.entry.ts',
   env: (s, p) => ({ SHLS_SCENE: s, SHLS_PATH: p, SHLS_NET: 'cold:100:20', SHLS_TAG: `step-${tag}`, PROBE_PLAYCANVAS: PC2233, IQ_W: '384', ...extra(s) }),
   // the engine loop adds u<N>/k<N> to the name for those knobs
   file: (s, p, extraEnv) => `${s}.${p}.cold-100-20.${[extraEnv.SHLS_UNDERFILL != null ? `u${extraEnv.SHLS_UNDERFILL}` : '', extraEnv.SHLS_CONC != null ? `k${extraEnv.SHLS_CONC}` : '', `step-${tag}`].filter(Boolean).join('.')}.json`,
 });
-const sim = (tag, extra) => ({
+export const sim = (tag, extra) => ({
   tag, dir: 'runtime-sim', entry: 'bench/runtime-sim/sim.entry.ts',
   env: (s, p) => ({ SIM_SCENE: s, SIM_PATH: p, SIM_NET: 'cold:100:20', SIM_TAG: `step-${tag}`, ...extra(s) }),
   file: (s, p) => `${s}.${p}.cold-100-20.step-${tag}.json`,
 });
-const orig = (s) => (ORIG[s] ? { SHLS_INDEX: ORIG[s] } : {});
-const origSim = (s) => (ORIG[s] ? { SIM_INDEX: ORIG[s] } : {});
+export const orig = (s) => (ORIG[s] ? { SHLS_INDEX: ORIG[s] } : {});
+export const origSim = (s) => (ORIG[s] ? { SIM_INDEX: ORIG[s] } : {});
 
 export const STEPS = [
   eng('a', () => ({})),
@@ -76,6 +76,12 @@ export const STEPS = [
   // (e) d inside a hard GPU pool of 1.5x the budget, as the viewer and the
   // deployed renderer allocate it (sim.entry.ts SIM_POOL). Added 2026-12-04.
   sim('e', () => ({ SIM_POOL: '1.5' })),
+  // The SHLS rows (b0) to (c) again inside the same pool, so that no SHLS row
+  // holds more than the renderer could. Added 2026-12-05; (e) is (d) pooled.
+  sim('bop', (s) => ({ ...origSim(s), SIM_ALLOC: 'scale', SIM_GRAN: 'split', SIM_ORDER: 'engine', SIM_POOL: '1.5' })),
+  sim('bsp', (s) => ({ ...origSim(s), SIM_ALLOC: 'scale', SIM_GRAN: 'split', SIM_POOL: '1.5' })),
+  sim('bp', (s) => ({ ...origSim(s), SIM_ALLOC: 'scale', SIM_POOL: '1.5' })),
+  { ...sim('cp', () => ({ SIM_ALLOC: 'scale', SIM_POOL: '1.5' })), skip: (s) => !ORIG[s] },
   // Side steps, outside the chain: the engine's two ideas (distance bands and
   // its fetch order) against SHLS's two, on the same runtime and the bundle
   // Table 2 streamed. co = c fetching in the engine's order; do = d (SHLS)

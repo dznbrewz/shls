@@ -1,0 +1,3 @@
+p15: empty/full 1.93 to 4.67; U median -0.13 (-0.19 to -0.07); K median 0.14 (0.08 to 0.21); R median 0.56 (0.40 to 0.69); O median 0.36 (0.22 to 0.60); G median 0.01 (0.01 to 0.02); A median 0.03 (-0.05 to 0.19)
+p10: empty/full 1.41 to 4.67; U median -0.14 (-0.34 to -0.09); K median 0.14 (0.09 to 0.21); R median 0.51 (0.40 to 0.87); O median 0.43 (0.26 to 0.60); G median 0.01 (0.01 to 0.02); A median 0.05 (-0.21 to 0.22)
+none: empty/full 2.09 to 4.67; U median -0.13 (-0.19 to -0.06); K median 0.15 (0.09 to 0.21); R median 0.64 (0.40 to 0.70); O median 0.27 (0.15 to 0.60); G median 0.01 (0.01 to 0.02); A median 0.04 (-0.02 to 0.19)

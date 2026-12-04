@@ -114,6 +114,55 @@ export default async function compare(ctx: WebGpuProbeContext) {
     parent.addChild(ref);
   }
   await frames(app, 30);
+
+  // RC_COUNTS=1 (added 2026-12-05, paper 07): how many splats the engine
+  // projects and sorts on this frame, read from its own buffers. 2.23.3's
+  // GSplatHybridRenderer.sortAndProjectForCamera culls intervals against the
+  // frustum and compacts the surviving splat ids (their count lands in
+  // intervalCompaction.sortElementCountBuffer), projects those, and writes the
+  // number that survive projection back into the same buffer, which is the
+  // number it sorts. Its compute passes are encoded in order on one command
+  // encoder, so a copy queued right after the compaction writes its count
+  // (intervalCompaction.writeIndirectArgs) reads the projected
+  // count, and a copy after the frame reads the sorted count. The key width it
+  // passes to the sorter is recorded too.
+  let engineCounts: Record<string, number> | null = null;
+  if (process.env.RC_COUNTS === '1') {
+    // Find the hybrid renderer in the director's object graph (not exported).
+    type Hybrid = {
+      intervalCompaction: { writeIndirectArgs: (...a: unknown[]) => void; sortElementCountBuffer: unknown };
+      gpuSorter: { radixBits: number; sortIndirect: (...a: unknown[]) => unknown };
+    };
+    const seen = new Set<unknown>();
+    const queue: unknown[] = [(app as unknown as { renderer?: { gsplatDirector?: unknown } }).renderer?.gsplatDirector];
+    let hr: Hybrid | null = null;
+    while (queue.length && !hr) {
+      const o = queue.shift();
+      if (!o || typeof o !== 'object' || seen.has(o) || ArrayBuffer.isView(o)) continue;
+      seen.add(o);
+      if ('intervalCompaction' in o && 'gpuSorter' in o && (o as { gpuSorter: unknown }).gpuSorter) { hr = o as Hybrid; break; }
+      for (const v of (o instanceof Map ? [...o.values()] : Object.values(o))) if (v && typeof v === 'object') queue.push(v);
+    }
+    if (!hr) throw new Error('RC_COUNTS: no GSplatHybridRenderer found');
+    // why: readStorageBuffer is a documented device method missing from the public types
+    const dev = device as unknown as { readStorageBuffer(b: unknown, o: number, s: number, d?: null, immediate?: boolean): Promise<Uint8Array> };
+    const ic = hr.intervalCompaction, sorter = hr.gpuSorter;
+    const origCompact = ic.writeIndirectArgs, origSort = sorter.sortIndirect;
+    let compacted: Promise<Uint8Array> | null = null;
+    let elements = 0, bits = 0;
+    ic.writeIndirectArgs = (...a: unknown[]) => { origCompact.apply(ic, a); compacted ??= dev.readStorageBuffer((ic.sortElementCountBuffer as { impl: unknown }).impl, 0, 4); };
+    sorter.sortIndirect = (...a: unknown[]) => { elements = a[1] as number; bits = a[2] as number; return origSort.apply(sorter, a); };
+    await frames(app, 1);
+    const sorted = await dev.readStorageBuffer((ic.sortElementCountBuffer as { impl: unknown }).impl, 0, 4, null, true);
+    const proj = await (compacted as Promise<Uint8Array> | null);
+    ic.writeIndirectArgs = origCompact;
+    sorter.sortIndirect = origSort;
+    engineCounts = {
+      activeSplats: elements, keyBits: bits, radixBits: sorter.radixBits,
+      projected: proj ? new Uint32Array(proj.slice().buffer)[0] : -1,
+      sorted: new Uint32Array(sorted.slice().buffer)[0],
+    };
+  }
   const pcShot = new Uint8Array(await ctx.readback(device));
   const tag = `${process.env.RC_LEVEL ? `l${process.env.RC_LEVEL}` : 'f'}-${power}`;
   ctx.savePng(`shls-renderer-pc-${tag}`, pcShot, W, H);
@@ -288,6 +337,7 @@ export default async function compare(ctx: WebGpuProbeContext) {
     adapter: ai ? { vendor: ai.vendor, architecture: ai.architecture, device: ai.device, description: ai.description } : null,
     perFrame,
     keys,
+    engineCounts,
     engineVersion: (pc as unknown as { version?: string }).version ?? null,
     files: fileDirs.length, level: process.env.RC_LEVEL ?? null, power, cull: cullOn, splats: total,
     projected: r.shownSplats - r.culledSplats, visible,
