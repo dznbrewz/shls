@@ -1,0 +1,28 @@
+a/d: 2.09 to 4.67  [la-sarraz.static=4.67 la-sarraz.turn=3.65 la-sarraz.drive=4.34 aix.static=4.24 aix.turn=4.50 aix.drive=4.56 la-filature.static=3.64 la-filature.turn=2.96 la-filature.drive=4.11 muggia.static=2.97 muggia.turn=2.09 muggia.drive=2.65]
+a/e: 1.93 to 4.67  [la-sarraz.static=4.67 la-sarraz.turn=3.65 la-sarraz.drive=4.34 aix.static=4.24 aix.turn=4.44 aix.drive=4.56 la-filature.static=3.32 la-filature.turn=2.93 la-filature.drive=3.04 muggia.static=2.80 muggia.turn=1.93 muggia.drive=2.65]
+e/d: 1.00 to 1.35  [la-sarraz.static=1.00 la-sarraz.turn=1.00 la-sarraz.drive=1.00 aix.static=1.00 aix.turn=1.01 aix.drive=1.00 la-filature.static=1.09 la-filature.turn=1.01 la-filature.drive=1.35 muggia.static=1.06 muggia.turn=1.08 muggia.drive=1.00]
+a/a1: 0.78 to 1.03  [la-sarraz.static=0.78 la-sarraz.turn=0.78 la-sarraz.drive=0.81 aix.static=1.03 aix.turn=1.02 aix.drive=1.02 la-filature.static=1.00 la-filature.turn=1.00 la-filature.drive=1.00 muggia.static=1.00 muggia.turn=1.00 muggia.drive=1.00]
+a1/a2: 0.62 to 0.85  [la-sarraz.static=0.78 la-sarraz.turn=0.70 la-sarraz.drive=0.66 aix.static=0.62 aix.turn=0.66 aix.drive=0.64 la-filature.static=0.78 la-filature.turn=0.78 la-filature.drive=0.85 muggia.static=0.71 muggia.turn=0.81 muggia.drive=0.72]
+a2/a3: 0.94 to 1.10  [la-sarraz.static=1.10 la-sarraz.turn=0.94 la-sarraz.drive=1.09 aix.static=1.04 aix.turn=1.05 aix.drive=1.05 la-filature.static=1.02 la-filature.turn=1.05 la-filature.drive=1.03 muggia.static=1.01 muggia.turn=0.94 muggia.drive=1.00]
+a/a3: 0.52 to 0.88  [la-sarraz.static=0.67 la-sarraz.turn=0.52 la-sarraz.drive=0.58 aix.static=0.66 aix.turn=0.71 aix.drive=0.68 la-filature.static=0.80 la-filature.turn=0.82 la-filature.drive=0.88 muggia.static=0.71 muggia.turn=0.77 muggia.drive=0.72]
+a3/bo: 1.30 to 2.49  [la-sarraz.static=1.30 la-sarraz.turn=1.52 la-sarraz.drive=1.45 aix.static=2.29 aix.turn=2.14 aix.drive=2.49 la-filature.static=2.00 la-filature.turn=1.74 la-filature.drive=2.12 muggia.static=1.97 muggia.turn=1.74 muggia.drive=1.70]
+bo/bs: 1.08 to 2.19  [la-sarraz.static=2.19 la-sarraz.turn=2.09 la-sarraz.drive=2.10 aix.static=1.59 aix.turn=1.53 aix.drive=1.62 la-filature.static=1.08 la-filature.turn=1.18 la-filature.drive=1.10 muggia.static=1.69 muggia.turn=1.47 muggia.drive=1.87]
+a3/bs: 2.06 to 4.03  [la-sarraz.static=2.85 la-sarraz.turn=3.17 la-sarraz.drive=3.04 aix.static=3.64 aix.turn=3.29 aix.drive=4.03 la-filature.static=2.16 la-filature.turn=2.06 la-filature.drive=2.34 muggia.static=3.33 muggia.turn=2.56 muggia.drive=3.18]
+bs/b: 1.01 to 1.03  [la-sarraz.static=1.03 la-sarraz.turn=1.03 la-sarraz.drive=1.03 aix.static=1.02 aix.turn=1.02 aix.drive=1.02 la-filature.static=1.01 la-filature.turn=1.02 la-filature.drive=1.02 muggia.static=1.02 muggia.turn=1.02 muggia.drive=1.03]
+a3/b: 2.10 to 4.11  [la-sarraz.static=2.93 la-sarraz.turn=3.26 la-sarraz.drive=3.13 aix.static=3.71 aix.turn=3.36 aix.drive=4.11 la-filature.static=2.19 la-filature.turn=2.10 la-filature.drive=2.38 muggia.static=3.41 muggia.turn=2.61 muggia.drive=3.29]
+b/c: 1.00 to 2.34  [la-sarraz.static=2.34 la-sarraz.turn=2.01 la-sarraz.drive=2.34 aix.static=1.20 aix.turn=1.17 aix.drive=1.21 la-filature.static=1.03 la-filature.turn=1.03 la-filature.drive=1.04 muggia.static=1.00 muggia.turn=1.00 muggia.drive=1.00]
+c/d: 1.02 to 2.01  [la-sarraz.static=1.02 la-sarraz.turn=1.08 la-sarraz.drive=1.02 aix.static=1.44 aix.turn=1.62 aix.drive=1.35 la-filature.static=2.01 la-filature.turn=1.66 la-filature.drive=1.90 muggia.static=1.22 muggia.turn=1.04 muggia.drive=1.11]
+b/d: 1.04 to 2.38  [la-sarraz.static=2.38 la-sarraz.turn=2.17 la-sarraz.drive=2.38 aix.static=1.73 aix.turn=1.90 aix.drive=1.63 la-filature.static=2.08 la-filature.turn=1.72 la-filature.drive=1.97 muggia.static=1.22 muggia.turn=1.04 muggia.drive=1.11]
+b6/b: 1.12 to 1.46  [la-sarraz.static=1.27 la-sarraz.turn=1.25 la-sarraz.drive=1.27 aix.static=1.27 aix.turn=1.27 aix.drive=1.28 la-filature.static=1.12 la-filature.turn=1.15 la-filature.drive=1.17 muggia.static=1.31 muggia.turn=1.29 muggia.drive=1.46]
+co/d: 1.56 to 5.54  [la-sarraz.static=5.27 la-sarraz.turn=4.71 la-sarraz.drive=5.54 aix.static=2.35 aix.turn=2.55 aix.drive=2.25 la-filature.static=2.14 la-filature.turn=1.92 la-filature.drive=2.06 muggia.static=2.10 muggia.turn=1.56 muggia.drive=2.15]
+co/c: 1.06 to 5.43  [la-sarraz.static=5.17 la-sarraz.turn=4.36 la-sarraz.drive=5.43 aix.static=1.63 aix.turn=1.58 aix.drive=1.67 la-filature.static=1.06 la-filature.turn=1.15 la-filature.drive=1.08 muggia.static=1.72 muggia.turn=1.49 muggia.drive=1.93]
+do/d: 1.74 to 6.80  [la-sarraz.static=6.80 la-sarraz.turn=6.20 la-sarraz.drive=5.76 aix.static=2.50 aix.turn=2.65 aix.drive=2.51 la-filature.static=1.83 la-filature.turn=1.80 la-filature.drive=1.92 muggia.static=2.73 muggia.turn=1.74 muggia.drive=2.18]
+co/do: 0.76 to 1.17  [la-sarraz.static=0.77 la-sarraz.turn=0.76 la-sarraz.drive=0.96 aix.static=0.94 aix.turn=0.96 aix.drive=0.90 la-filature.static=1.17 la-filature.turn=1.06 la-filature.drive=1.07 muggia.static=0.77 muggia.turn=0.89 muggia.drive=0.99]
+share of log(a/d) taken by a->a1: median 0.00, -0.19 to 0.02
+share of log(a/d) taken by a1->a2: median -0.28, -0.34 to -0.12
+share of log(a/d) taken by a2->a3: median 0.03, -0.08 to 0.06
+share of log(a/d) taken by a3->bo: median 0.54, 0.17 to 0.75
+share of log(a/d) taken by bo->bs: median 0.48, 0.06 to 0.64
+share of log(a/d) taken by bs->b: median 0.02, 0.01 to 0.04
+share of log(a/d) taken by b->c: median 0.11, 0.00 to 0.58
+share of log(a/d) taken by c->d: median 0.20, 0.01 to 0.54

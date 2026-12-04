@@ -1,0 +1,26 @@
+[
+ {
+  "town": "la-sarraz",
+  "bundle": "/arena/la-sarraz-sog/lod-meta.json",
+  "sha256": "0244361b89395664ae402f7da707098d3683c93b58512df17124d2a9ad3a1dfa",
+  "bytes": 593756
+ },
+ {
+  "town": "aix",
+  "bundle": "/arena/aix-sog-merged/lod-meta.json",
+  "sha256": "85172573a7382e8eba5a392fbf4a7229ea5b71b89a916b3d67cc1790eda756e1",
+  "bytes": 3343604
+ },
+ {
+  "town": "la-filature",
+  "bundle": "/arena/la-filature-sog-merged/lod-meta.json",
+  "sha256": "88bce3caec79cebafa9bd5810f5a08b599ac37bcce1d261c125ca3d36448a6cf",
+  "bytes": 2063872
+ },
+ {
+  "town": "muggia",
+  "bundle": "/arena/muggia-sog/lod-meta.json",
+  "sha256": "335c9de9096dd1d520e4dcae8324661c65894791f70030bf73ea98f4cb6eea73",
+  "bytes": 193373
+ }
+]

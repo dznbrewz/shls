@@ -55,6 +55,15 @@ export interface RuntimeOpts {
    * `sel.level`.
    */
   occlusionRowFor?: (pos: readonly [number, number, number]) => Uint8Array | null;
+  /**
+   * Which wanted file is fetched next. 'value' (default): the on-screen error
+   * it removes per splat. 'engine': PlayCanvas 2.23's order, kept for the
+   * comparison in the paper only: priority = (level + 1/(1 + d^2)) / levels,
+   * highest first, where level 0 is the finest and d is the camera's distance
+   * to the node's box centre. Coarser files go first everywhere in the scene;
+   * distance only breaks ties within a level.
+   */
+  fetchOrder?: 'value' | 'engine';
   /** Pixel weight of a hidden node. Default 0; see SelectOpts.occludedWeight. */
   occludedWeight?: number;
   /**
@@ -127,6 +136,8 @@ export function createShlsRuntime(o: RuntimeOpts): ShlsRuntime {
   for (let i = 0; i < N; i++) if (tree.coarsest[i] >= 0) pinned[tree.file[i * L + tree.coarsest[i]]] = 1;
   const shown = new Int8Array(N).fill(-1);
   const value = new Float64Array(F);
+  const enginePri = new Float64Array(F);
+  const engineOrder = o.fetchOrder === 'engine';
   const wanted = new Uint8Array(F);
   /** Pixels in view waiting on each pinned file. */
   const pinnedNeed = new Float64Array(F);
@@ -209,6 +220,7 @@ export function createShlsRuntime(o: RuntimeOpts): ShlsRuntime {
 
       // SHOW, and what each wanted file is worth.
       value.fill(0);
+      enginePri.fill(-1);
       wanted.fill(0);
       let shownSplats = 0;
       let pinnedComplete = true;
@@ -249,6 +261,12 @@ export function createShlsRuntime(o: RuntimeOpts): ShlsRuntime {
           const w = sel.weight[i];
           const errShown = s >= 0 ? tree.error[i * L + s] : tree.error[i * L + tree.coarsest[i]] + 1;
           value[tf] += w * (errShown - tree.error[i * L + t]);
+          if (engineOrder) {
+            const b = tree.bounds, k = i * 6;
+            const dx = (b[k] + b[k + 3]) / 2 - view.pos[0], dy = (b[k + 1] + b[k + 4]) / 2 - view.pos[1], dz = (b[k + 2] + b[k + 5]) / 2 - view.pos[2];
+            const pri = (t + 1 / (1 + dx * dx + dy * dy + dz * dz)) / L;
+            if (pri > enginePri[tf]) enginePri[tf] = pri;
+          }
         }
       }
       for (let f = 0; f < F; f++) if (pinned[f]) { wanted[f] = 1; lastWanted[f] = now; }
@@ -262,7 +280,7 @@ export function createShlsRuntime(o: RuntimeOpts): ShlsRuntime {
         for (let f = 0; f < F; f++) {
           if (!wanted[f] || fileState[f] !== NONE || now < retryAt[f]) continue;
           // Pinned before anything else, and among them what the view waits on.
-          const v = pinned[f] ? 1e30 + pinnedNeed[f] : value[f] / Math.max(1, tree.fileSplats[f]);
+          const v = pinned[f] ? 1e30 + pinnedNeed[f] : engineOrder ? enginePri[f] : value[f] / Math.max(1, tree.fileSplats[f]);
           if (v > bestV) { bestV = v; best = f; }
         }
         if (best < 0) break;

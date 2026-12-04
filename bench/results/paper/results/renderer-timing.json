@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-03",
+ "rawDir": "shls\\bench\\results\\own-renderer\\timing-2026-12-03",
+ "summary": [
+  {
+   "load": "level2",
+   "power": "high-performance",
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "device": "nvidia-geforce-gtx-1050",
+    "description": "D3D12 driver version 32.0.15.8129"
+   },
+   "runs": 5,
+   "splats": 8255394,
+   "visible": 258878,
+   "psnr": [
+    29.92,
+    29.92,
+    29.93,
+    29.93,
+    29.92
+   ],
+   "projected": 933627,
+   "shls": {
+    "runs": 5,
+    "median": 3.97,
+    "q1": 3.82,
+    "q3": 4.13,
+    "runMeans": [
+     4.13,
+     3.82,
+     4.19,
+     3.78,
+     3.97
+    ]
+   },
+   "playcanvas": {
+    "runs": 5,
+    "median": 7.61,
+    "q1": 7.55,
+    "q3": 7.62,
+    "runMeans": [
+     7.91,
+     7.62,
+     7.24,
+     7.61,
+     7.55
+    ]
+   }
+  },
+  {
+   "load": "level2",
+   "power": "low-power",
+   "adapter": {
+    "vendor": "intel",
+    "architecture": "gen-9",
+    "device": "intel-r-uhd-graphics-620",
+    "description": "D3D12 driver version 26.20.100.7372"
+   },
+   "runs": 5,
+   "splats": 8255394,
+   "visible": 258878,
+   "psnr": [
+    30,
+    29.99,
+    29.99,
+    30,
+    29.99
+   ],
+   "projected": 933627,
+   "shls": {
+    "runs": 5,
+    "median": 22.72,
+    "q1": 21.36,
+    "q3": 23.01,
+    "runMeans": [
+     23.61,
+     23.01,
+     22.72,
+     20.91,
+     21.36
+    ]
+   },
+   "playcanvas": {
+    "runs": 5,
+    "median": 48.76,
+    "q1": 46.15,
+    "q3": 49.16,
+    "runMeans": [
+     50.85,
+     49.16,
+     48.76,
+     46.15,
+     44.09
+    ]
+   }
+  }
+ ]
+}

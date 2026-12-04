@@ -1,0 +1,15 @@
+ratio best-engine/SHLS over all rows: worst case 2.1x, best case 4.7x
+engine (max-min)/mean over runs per configuration: median 0.3%, max 1.8% (48 configurations)
+SHLS runtime-sim identical across runs in 12 of 12 rows
+la-sarraz static: best engine pc2233 45.36-45.37 (n=4), SHLS 9.75-9.75 (n=3), ratio 4.7-4.7x, widest engine spread in row 0.9%
+la-sarraz turn: best engine pc2233 43.12-43.15 (n=4), SHLS 12.03-12.03 (n=3), ratio 3.6-3.6x, widest engine spread in row 0.4%
+la-sarraz drive: best engine pc2233 41.50-41.61 (n=4), SHLS 9.75-9.75 (n=3), ratio 4.3-4.3x, widest engine spread in row 0.9%
+aix static: best engine pc2233 37.45-37.51 (n=4), SHLS 8.87-8.87 (n=3), ratio 4.2-4.2x, widest engine spread in row 0.2%
+aix turn: best engine pc2226dist 39.89-39.89 (n=4), SHLS 8.94-8.94 (n=3), ratio 4.5-4.5x, widest engine spread in row 0.9%
+aix drive: best engine pc2226dist 37.71-37.73 (n=4), SHLS 8.87-8.87 (n=3), ratio 4.3-4.3x, widest engine spread in row 0.5%
+la-filature static: best engine pc2226err 50.72-50.82 (n=4), SHLS 15.71-15.71 (n=3), ratio 3.2-3.2x, widest engine spread in row 0.4%
+la-filature turn: best engine pc2233 45.46-45.57 (n=4), SHLS 15.33-15.33 (n=3), ratio 3.0-3.0x, widest engine spread in row 0.6%
+la-filature drive: best engine pc2226err 48.25-48.76 (n=4), SHLS 15.75-15.75 (n=3), ratio 3.1-3.1x, widest engine spread in row 1.1%
+muggia static: best engine pc2233 54.77-54.96 (n=4), SHLS 18.42-18.42 (n=3), ratio 3.0-3.0x, widest engine spread in row 0.8%
+muggia turn: best engine pc2233 56.34-56.53 (n=4), SHLS 27.04-27.04 (n=3), ratio 2.1-2.1x, widest engine spread in row 0.5%
+muggia drive: best engine pc2233 46.38-46.75 (n=4), SHLS 17.51-17.51 (n=3), ratio 2.6-2.7x, widest engine spread in row 1.8%

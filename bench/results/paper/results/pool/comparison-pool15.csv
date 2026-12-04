@@ -1,0 +1,13 @@
+scene,path,shls_nopool,shls_pool15,best_engine,ratio_nopool,ratio_pool15
+la-sarraz,static,9.75,9.75,45.37,4.65,4.65
+la-sarraz,turn,12.03,12.03,43.15,3.59,3.59
+la-sarraz,drive,9.75,9.75,41.61,4.27,4.27
+aix,static,8.87,8.87,37.5,4.23,4.23
+aix,turn,8.94,9.07,39.89,4.46,4.40
+aix,drive,8.87,8.87,37.73,4.25,4.25
+la-filature,static,15.71,17.2,50.82,3.23,2.95
+la-filature,turn,15.33,15.51,45.47,2.97,2.93
+la-filature,drive,15.75,21.3,48.25,3.06,2.27
+muggia,static,18.42,19.56,54.85,2.98,2.80
+muggia,turn,27.04,29.26,56.34,2.08,1.93
+muggia,drive,17.51,17.51,46.48,2.65,2.65

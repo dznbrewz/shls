@@ -1,0 +1,5 @@
+SHLS LPIPS <= best engine LPIPS in 47 of 48 (town, path, time) cells
+at 2s: SHLS LPIPS 0.014-0.739 (n=12), best engine 0.579-0.741 (n=12)
+at 5s: SHLS LPIPS 0.000-0.430 (n=12), best engine 0.443-0.740 (n=12)
+at 10s: SHLS LPIPS 0.000-0.010 (n=12), best engine 0.102-0.527 (n=12)
+at end: SHLS LPIPS 0.000-0.008 (n=12), best engine 0.000-0.089 (n=12)

@@ -1,0 +1,25 @@
+LPIPS with the row vs without, over all captured frames: lower 20, higher 49, equal within 0.0005 43
+aix drive: LPIPS without->with row 1s 0.221->0.222, 2s 0.014->0.016, 5s 0.000->0.004
+aix static: LPIPS without->with row 1s 0.221->0.222, 2s 0.014->0.016, 5s 0.000->0.004
+aix turn: LPIPS without->with row 1s 0.221->0.222, 2s 0.014->0.016, 5s 0.000->0.004
+la-filature drive: LPIPS without->with row 1s 0.723->0.723, 2s 0.688->0.581, 5s 0.430->0.448
+la-filature static: LPIPS without->with row 1s 0.723->0.723, 2s 0.688->0.581, 5s 0.430->0.448
+la-filature turn: LPIPS without->with row 1s 0.723->0.723, 2s 0.688->0.581, 5s 0.430->0.448
+la-sarraz drive: LPIPS without->with row 1s 0.566->0.566, 2s 0.079->0.079, 5s 0.002->0.001
+la-sarraz static: LPIPS without->with row 1s 0.566->0.566, 2s 0.079->0.079, 5s 0.002->0.001
+la-sarraz turn: LPIPS without->with row 1s 0.566->0.566, 2s 0.079->0.079, 5s 0.002->0.001
+muggia drive: LPIPS without->with row 1s 0.739->0.739, 2s 0.739->0.599, 5s 0.000->0.003
+muggia static: LPIPS without->with row 1s 0.739->0.739, 2s 0.739->0.599, 5s 0.000->0.003
+muggia turn: LPIPS without->with row 1s 0.739->0.739, 2s 0.739->0.599, 5s 0.000->0.003
+aix drive: error-seconds without 8.9 with 20.57
+aix static: error-seconds without 8.9 with 28.57
+aix turn: error-seconds without 9.13 with 33.53
+la-filature drive: error-seconds without 22.98 with 37.55
+la-filature static: error-seconds without 17.74 with 35.14
+la-filature turn: error-seconds without 15.6 with 32.12
+la-sarraz drive: error-seconds without 9.79 with 19.93
+la-sarraz static: error-seconds without 9.79 with 38.12
+la-sarraz turn: error-seconds without 12.09 with 43.84
+muggia drive: error-seconds without 17.82 with 52.95
+muggia static: error-seconds without 20.49 with 81.95
+muggia turn: error-seconds without 35.22 with 50.36

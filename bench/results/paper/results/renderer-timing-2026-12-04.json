@@ -1,0 +1,258 @@
+{
+ "date": "2026-12-04",
+ "rawDir": "shls\\bench\\results\\own-renderer\\timing-2026-12-04",
+ "summary": [
+  {
+   "load": "file",
+   "power": "high-performance",
+   "engineVersion": "2.21.4",
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "device": "nvidia-geforce-gtx-1050",
+    "description": "D3D12 driver version 32.0.15.8129"
+   },
+   "runs": 5,
+   "splats": 254102,
+   "visible": 28714,
+   "psnr": [
+    43.57,
+    43.57,
+    43.56,
+    43.56,
+    43.57
+   ],
+   "keys": null,
+   "projected": 33027,
+   "shls": {
+    "runs": 5,
+    "median": 0.58,
+    "q1": 0.57,
+    "q3": 0.6,
+    "runMeans": [
+     0.57,
+     0.57,
+     0.6,
+     0.58,
+     0.6
+    ]
+   },
+   "playcanvas": {
+    "runs": 5,
+    "median": 2.4,
+    "q1": 2.36,
+    "q3": 2.41,
+    "runMeans": [
+     2.4,
+     2.36,
+     2.34,
+     2.47,
+     2.41
+    ]
+   }
+  },
+  {
+   "load": "file",
+   "power": "low-power",
+   "engineVersion": "2.21.4",
+   "adapter": {
+    "vendor": "intel",
+    "architecture": "gen-9",
+    "device": "intel-r-uhd-graphics-620",
+    "description": "D3D12 driver version 26.20.100.7372"
+   },
+   "runs": 5,
+   "splats": 254102,
+   "visible": 28714,
+   "psnr": [
+    44.95,
+    44.96,
+    44.96,
+    44.96,
+    44.95
+   ],
+   "keys": null,
+   "projected": 33027,
+   "shls": {
+    "runs": 5,
+    "median": 2.68,
+    "q1": 2.48,
+    "q3": 2.75,
+    "runMeans": [
+     3.2,
+     2.47,
+     2.68,
+     2.48,
+     2.75
+    ]
+   },
+   "playcanvas": {
+    "runs": 5,
+    "median": 7.07,
+    "q1": 6.88,
+    "q3": 7.3,
+    "runMeans": [
+     7.3,
+     6.88,
+     7.71,
+     7.07,
+     6.87
+    ]
+   }
+  },
+  {
+   "load": "level2",
+   "power": "high-performance",
+   "engineVersion": "2.21.4",
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "device": "nvidia-geforce-gtx-1050",
+    "description": "D3D12 driver version 32.0.15.8129"
+   },
+   "runs": 5,
+   "splats": 8255394,
+   "visible": 258878,
+   "psnr": [
+    29.92,
+    29.92,
+    29.92,
+    29.93,
+    29.92
+   ],
+   "keys": {
+    "inViewSplats": 848417,
+    "farCornerM": 294.4,
+    "engineBitsBeforeRounding": 18,
+    "deviceSupportsSubgroups": false,
+    "engineSortForThisAdapter": "multipass-4bit",
+    "tieShare": {
+     "shls20": 0.9053,
+     "engineMultipass": 0.7924,
+     "engineOneSweep": 0.158
+    },
+    "metresPerKeyStep": {
+     "10m": {
+      "shls20": 0.000084,
+      "engineMultipass": 0.0000614,
+      "engineOneSweep": 0.00000384
+     },
+     "100m": {
+      "shls20": 0.00084,
+      "engineMultipass": 0.000409,
+      "engineOneSweep": 0.0000256
+     },
+     "1000m": {
+      "shls20": 0.0084,
+      "engineMultipass": 1000,
+      "engineOneSweep": 1000
+     }
+    }
+   },
+   "projected": 933627,
+   "shls": {
+    "runs": 5,
+    "median": 5.23,
+    "q1": 3.85,
+    "q3": 5.48,
+    "runMeans": [
+     5.23,
+     3.76,
+     3.85,
+     5.48,
+     5.81
+    ]
+   },
+   "playcanvas": {
+    "runs": 5,
+    "median": 9.76,
+    "q1": 9.75,
+    "q3": 9.81,
+    "runMeans": [
+     9.89,
+     9.75,
+     9.76,
+     9.48,
+     9.81
+    ]
+   }
+  },
+  {
+   "load": "level2",
+   "power": "low-power",
+   "engineVersion": "2.21.4",
+   "adapter": {
+    "vendor": "intel",
+    "architecture": "gen-9",
+    "device": "intel-r-uhd-graphics-620",
+    "description": "D3D12 driver version 26.20.100.7372"
+   },
+   "runs": 5,
+   "splats": 8255394,
+   "visible": 258878,
+   "psnr": [
+    30,
+    30,
+    29.99,
+    30,
+    29.99
+   ],
+   "keys": {
+    "inViewSplats": 848417,
+    "farCornerM": 294.4,
+    "engineBitsBeforeRounding": 18,
+    "deviceSupportsSubgroups": false,
+    "engineSortForThisAdapter": "multipass-4bit",
+    "tieShare": {
+     "shls20": 0.9053,
+     "engineMultipass": 0.7924,
+     "engineOneSweep": 0.158
+    },
+    "metresPerKeyStep": {
+     "10m": {
+      "shls20": 0.000084,
+      "engineMultipass": 0.0000614,
+      "engineOneSweep": 0.00000384
+     },
+     "100m": {
+      "shls20": 0.00084,
+      "engineMultipass": 0.000409,
+      "engineOneSweep": 0.0000256
+     },
+     "1000m": {
+      "shls20": 0.0084,
+      "engineMultipass": 1000,
+      "engineOneSweep": 1000
+     }
+    }
+   },
+   "projected": 933627,
+   "shls": {
+    "runs": 5,
+    "median": 7.71,
+    "q1": 7.7,
+    "q3": 9.95,
+    "runMeans": [
+     7.71,
+     7.7,
+     10.68,
+     9.95,
+     7.62
+    ]
+   },
+   "playcanvas": {
+    "runs": 5,
+    "median": 46.37,
+    "q1": 46.27,
+    "q3": 46.61,
+    "runMeans": [
+     46.12,
+     46.61,
+     46.27,
+     46.37,
+     47.22
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "scene": "muggia",
+ "level": 3,
+ "splats": 4133984,
+ "nodes": 351,
+ "nodesInView": 71,
+ "nodesInViewHiddenFromCell": 63,
+ "splatsInView": 888957,
+ "splatsInViewHiddenFromCell": 689877,
+ "cells": 606,
+ "cellHiddenSharePct": {
+  "min": 0.0,
+  "median": 87.03703703703704,
+  "max": 98.86039886039886
+ },
+ "levelHistogram": {
+  "-1": 0,
+  "0": 94,
+  "1": 52,
+  "2": 27,
+  "3": 31,
+  "4": 33,
+  "5": 34,
+  "6": 30,
+  "7": 50
+ },
+ "levelHistogramWithOcclusion": {
+  "-1": 0,
+  "0": 37,
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 314
+ }
+}

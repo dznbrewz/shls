@@ -1,6 +1,6 @@
 {
   "name": "shls",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Streaming large 3D Gaussian splat scenes into a browser tab over plain HTTP: level selection, a WebGPU renderer with a fixed page pool and radix sort, and a baked occlusion table",
   "type": "module",
   "license": "Apache-2.0",
@@ -57,8 +57,11 @@
     "@playwright/test": "^1.49.0",
     "@types/node": "^22.0.0",
     "@webgpu/types": "0.1.72",
-    "playcanvas": "^2.21.4",
-    "typescript": "^5.7.0"
+    "esbuild": "^0.27.3",
+    "playcanvas": "2.21.4",
+    "sharp": "^0.34.5",
+    "typescript": "^5.7.0",
+    "webgpu": "0.4.0"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,9 @@
+all towns: 3360 poses, 2376 skip nodes (960 on the 1.6 m row, 1416 on the union), 2088 change any pixel (843 on the 1.6 m row, 1245 on the union)
+la-sarraz: 840 poses (30 cells x 7 heights x 4 headings); rows used: low 240, none 240, union 360; poses that skip nodes 600; poses with any pixel changed >8/255: 540; worst 317548 px (61.255% of frame) at h=6 m, table union, PSNR 16.75
+la-sarraz changed poses by height: 1.2 m 106/120, 1.6 m 110/120, 3 m 107/120, 4.5 m 107/120, 6 m 110/120, 8 m 0/120, 12 m 0/120
+aix: 840 poses (30 cells x 7 heights x 4 headings); rows used: low 240, none 240, union 360; poses that skip nodes 600; poses with any pixel changed >8/255: 572; worst 382762 px (73.835% of frame) at h=1.2 m, table low, PSNR 8.96
+aix changed poses by height: 1.2 m 115/120, 1.6 m 116/120, 3 m 114/120, 4.5 m 114/120, 6 m 113/120, 8 m 0/120, 12 m 0/120
+la-filature: 840 poses (30 cells x 7 heights x 4 headings); rows used: low 240, none 240, union 360; poses that skip nodes 600; poses with any pixel changed >8/255: 545; worst 267051 px (51.514% of frame) at h=1.6 m, table low, PSNR 10.52
+la-filature changed poses by height: 1.2 m 112/120, 1.6 m 112/120, 3 m 107/120, 4.5 m 106/120, 6 m 108/120, 8 m 0/120, 12 m 0/120
+muggia: 840 poses (30 cells x 7 heights x 4 headings); rows used: low 240, none 240, union 360; poses that skip nodes 576; poses with any pixel changed >8/255: 431; worst 263370 px (50.804% of frame) at h=1.6 m, table low, PSNR 7.42
+muggia changed poses by height: 1.2 m 86/120, 1.6 m 86/120, 3 m 79/120, 4.5 m 87/120, 6 m 93/120, 8 m 0/120, 12 m 0/120
